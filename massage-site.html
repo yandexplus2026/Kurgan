@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Частный массаж для женщин · Курган</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --card:    #161616;
+      --border:  #252525;
+      --gold:    #c9a84c;
+      --gold-lt: #e4c97e;
+      --cream:   #f0e8db;
+      --muted:   #777;
+      --text:    #ccc5bb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300; letter-spacing: .22em;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); font-size: .76rem; letter-spacing: .16em;
+      text-transform: uppercase; text-decoration: none;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 7rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 75% 35%, rgba(201,168,76,.10) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 50% at 15% 85%, rgba(201,168,76,.05) 0%, transparent 60%);
+    }
+    /* Signature element: a faint botanical line drawing feel via CSS */
+    .hero-accent {
+      position: absolute; right: 6rem; top: 15%; bottom: 10%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+      opacity: .18;
+    }
+    .hero-accent::before {
+      content: '';
+      position: absolute; left: -20px; top: 50%;
+      width: 40px; height: 1px;
+      background: var(--gold); opacity: .4;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 600px; }
+    .hero-eyebrow {
+      font-size: .68rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.8rem; opacity: .85;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6.5vw, 5.6rem);
+      font-weight: 300; line-height: 1.06;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold-lt); }
+    .hero-sub {
+      font-size: .92rem; color: var(--muted);
+      max-width: 380px; margin-bottom: 1rem; line-height: 1.8;
+    }
+    .hero-privacy {
+      font-size: .72rem; letter-spacing: .12em; color: var(--gold);
+      opacity: .65; margin-bottom: 2.8rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .hero-privacy::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .9rem 2rem;
+      background: #25D366; color: #fff;
+      font-family: 'Jost', sans-serif; font-size: .78rem;
+      font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+      text-decoration: none; transition: background .3s;
+    }
+    .btn-wa:hover { background: #1ebe5d; }
+    .btn-tg {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .9rem 2rem;
+      border: 1px solid var(--border); color: var(--text);
+      font-family: 'Jost', sans-serif; font-size: .78rem;
+      font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+      text-decoration: none; transition: border-color .3s, color .3s;
+    }
+    .btn-tg:hover { border-color: #229ED9; color: #229ED9; }
+
+    /* ── ABOUT ── */
+    .about { padding: 6rem 4rem; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center; max-width: 1080px; margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .8rem; opacity: .85;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 300; color: var(--cream);
+      margin-bottom: 2rem; line-height: 1.18;
+    }
+    .gold-rule { width: 40px; height: 1px; background: var(--gold); margin-bottom: 1.4rem; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: .92rem; }
+    .about-values { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+    .value-row { display: flex; align-items: flex-start; gap: 1.2rem; }
+    .value-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0; margin-top: .55rem;
+    }
+    .value-text { font-size: .86rem; color: var(--muted); }
+    .value-text strong { color: var(--text); font-weight: 400; }
+
+    /* Master card */
+    .master-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 3rem 2.4rem;
+      position: relative;
+    }
+    .master-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: .5;
+    }
+    .master-photo {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin-bottom: 1.6rem;
+      border: 1px solid rgba(201,168,76,.25);
+    }
+    .master-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; color: var(--cream); margin-bottom: .3rem;
+    }
+    .master-title { font-size: .74rem; letter-spacing: .15em; color: var(--gold); margin-bottom: 1.4rem; }
+    .master-bio { font-size: .86rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--dark); padding: 6rem 4rem; }
+    .services-inner { max-width: 1080px; margin: 0 auto; }
+    .services-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      margin-top: 0;
+    }
+    .service-card {
+      border: 1px solid var(--border); padding: 2.8rem 2.4rem;
+      background: var(--card); position: relative; overflow: hidden;
+      transition: border-color .35s, transform .35s;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .35s;
+    }
+    .service-card:hover { border-color: rgba(201,168,76,.3); transform: translateY(-4px); }
+    .service-card:hover::after { opacity: .6; }
+    .service-tag {
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem; opacity: .8;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--cream); margin-bottom: 1rem; line-height: 1.1;
+    }
+    .service-desc { font-size: .86rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+    .service-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; color: var(--gold); line-height: 1;
+    }
+    .service-price span { font-size: 1rem; color: var(--muted); }
+    .service-dur { font-size: .74rem; letter-spacing: .1em; color: var(--muted); text-align: right; }
+
+    /* ── PRIVACY SECTION ── */
+    .privacy { padding: 6rem 4rem; }
+    .privacy-inner {
+      max-width: 760px; margin: 0 auto; text-align: center;
+    }
+    .privacy-inner .section-title { margin-bottom: 1rem; }
+    .privacy-lead { font-size: 1rem; color: var(--muted); margin-bottom: 3rem; line-height: 1.8; }
+    .privacy-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .pillar { border: 1px solid var(--border); padding: 2rem 1.4rem; background: var(--card); }
+    .pillar-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+    .pillar-name { font-size: .78rem; letter-spacing: .12em; color: var(--cream); margin-bottom: .5rem; }
+    .pillar-desc { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--dark); padding: 6rem 4rem; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; max-width: 1080px; margin: 0 auto;
+    }
+    .review-card {
+      border: 1px solid var(--border); padding: 2.2rem;
+      background: var(--card); position: relative;
+    }
+    .review-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; line-height: 1; color: var(--gold);
+      opacity: .15; position: absolute; top: .8rem; right: 1.4rem;
+    }
+    .review-stars { color: var(--gold); font-size: .8rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .review-text { font-size: .86rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.6rem; font-style: italic; }
+    .review-author { font-size: .78rem; color: var(--cream); }
+    .review-note { font-size: .7rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact { padding: 6rem 4rem; }
+    .contact-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-block {}
+    .contact-label { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+    .contact-val { color: var(--text); font-size: .92rem; }
+    .contact-val a { color: var(--text); text-decoration: none; transition: color .2s; }
+    .contact-val a:hover { color: var(--gold); }
+    .cta-block { display: flex; flex-direction: column; gap: 1rem; padding-top: .5rem; }
+    .cta-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; color: var(--cream); line-height: 1.2; margin-bottom: .5rem;
+    }
+    .cta-sub { font-size: .86rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.7; }
+    .cta-buttons { display: flex; flex-direction: column; gap: .8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--gold); letter-spacing: .2em;
+    }
+    .footer-copy { font-size: .72rem; color: var(--muted); }
+    .footer-note { font-size: .7rem; color: var(--border); }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.4rem; }
+      .hero, .about, .services, .privacy, .reviews, .contact { padding: 4rem 2rem; }
+      .hero { padding-bottom: 5rem; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .privacy-pillars { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-accent { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">LUMINA</a>
+  <ul class="nav-links">
+    <li><a href="#about">Мастер</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contact">Запись</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Частный массаж &nbsp;·&nbsp; Курган &nbsp;·&nbsp; Только для женщин</p>
+    <h1>Тело знает,<br />что ему<br /><em>нужно</em></h1>
+    <p class="hero-sub">Профессиональный массаж от мастера-мужчины. Деликатно, конфиденциально, с вниманием к каждому сигналу вашего тела.</p>
+    <p class="hero-privacy">Полная конфиденциальность гарантирована</p>
+    <div class="cta-row">
+      <a href="https://wa.me/79068288969" target="_blank" class="btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://t.me/BullBearCryp" target="_blank" class="btn-tg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / MASTER -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="fade-in">
+      <p class="section-eyebrow">Мастер</p>
+      <h2 class="section-title">Профессионализм<br />и доверие</h2>
+      <div class="gold-rule"></div>
+      <div class="about-values">
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Индивидуальный подход.</strong> Каждый сеанс строится на основе вашего состояния и запроса — никаких шаблонов.</div>
+        </div>
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Профессиональные техники.</strong> Классическая школа массажа, глубокая работа с мышцами и фасциями.</div>
+        </div>
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Внимание к сигналам тела.</strong> Работа с зажимами, болевыми точками и хроническим напряжением.</div>
+        </div>
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Абсолютная дискретность.</strong> Ваше имя, визит и всё, что происходит на сеансе, остаётся между нами.</div>
+        </div>
+      </div>
+    </div>
+    <div class="master-card fade-in">
+      <div class="master-photo">👤</div>
+      <div class="master-name">Александр</div>
+      <div class="master-title">Сертифицированный массажист · 8 лет практики</div>
+      <p class="master-bio">Прошёл профессиональную подготовку по классическому и спортивному массажу. Работаю исключительно с женщинами — это осознанный выбор, позволяющий создать особую атмосферу доверия и безопасности. Каждый сеанс — это диалог с телом, а не процедура по расписанию.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <p class="section-eyebrow fade-in">Программы</p>
+    <h2 class="section-title fade-in">Два пути<br />к восстановлению</h2>
+    <br />
+    <div class="services-grid">
+
+      <div class="service-card fade-in">
+        <div class="service-tag">Базовая программа</div>
+        <div class="service-name">Классический<br />массаж</div>
+        <p class="service-desc">Работа со всем телом по классической технике. Снимает мышечное напряжение, улучшает кровообращение и возвращает ощущение лёгкости. Идеально, если вы давно не давали себе передышку и хотите просто выдохнуть.</p>
+        <div class="service-footer">
+          <div class="service-price">3 500 <span>₽</span></div>
+          <div class="service-dur">60 минут</div>
+        </div>
+      </div>
+
+      <div class="service-card fade-in">
+        <div class="service-tag">Премиальная программа</div>
+        <div class="service-name">Премиальный<br />массаж</div>
+        <p class="service-desc">Расширенный сеанс с глубокой проработкой всех зон. Мастер уделяет время каждому участку тела, следуя его сигналам — там, где больше напряжения, там больше внимания. Для тех, кто хочет ощутить настоящую разницу. Полная конфиденциальность.</p>
+        <div class="service-footer">
+          <div class="service-price">6 000 <span>₽</span></div>
+          <div class="service-dur">90 минут</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy" id="privacy">
+  <div class="privacy-inner">
+    <p class="section-eyebrow fade-in" style="text-align:center;">Конфиденциальность</p>
+    <h2 class="section-title fade-in" style="text-align:center;">Ваше пространство<br />защищено</h2>
+    <p class="privacy-lead fade-in">Многие женщины хотят качественный массаж, но ценят приватность. Здесь не нужно ничего объяснять. Ваш визит — это только ваше дело.</p>
+    <div class="privacy-pillars fade-in">
+      <div class="pillar">
+        <div class="pillar-icon">🔒</div>
+        <div class="pillar-name">Без огласки</div>
+        <p class="pillar-desc">Никаких публичных записей, никаких отметок. Только личная переписка.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-name">Только вы</div>
+        <p class="pillar-desc">Приём строго индивидуальный. Никаких пересечений с другими клиентами.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <div class="pillar-name">Безопасно</div>
+        <p class="pillar-desc">Профессиональные границы, уважение и комфорт на протяжении всего сеанса.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div style="max-width:1080px;margin:0 auto;">
+    <p class="section-eyebrow fade-in">Отзывы</p>
+    <h2 class="section-title fade-in">Впечатления клиентов</h2>
+    <div class="reviews-grid">
+
+      <div class="review-card fade-in">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Долго не решалась, но подруга убедила. Сейчас хожу регулярно. Александр работает очень деликатно, чувствует, где нужно больше внимания. После сеанса — ощущение, что тело заново собрали.</p>
+        <div class="review-author">Анна, 34</div>
+        <div class="review-note">имя изменено по просьбе клиента</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Взяла премиальную программу — и не пожалела. 90 минут пролетели незаметно. Мастер не торопится, работает вдумчиво. Спина перестала болеть уже после второго сеанса.</p>
+        <div class="review-author">М., 29</div>
+        <div class="review-note">имя изменено по просьбе клиента</div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Ценю, что здесь нет ненужных разговоров и полная конфиденциальность. Просто качественный профессиональный массаж. Именно то, что нужно.</p>
+        <div class="review-author">Екатерина, 41</div>
+        <div class="review-note">имя изменено по просьбе клиента</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="fade-in">
+      <p class="section-eyebrow">Контакты</p>
+      <h2 class="section-title">Как<br />записаться</h2>
+      <div class="contact-info">
+        <div class="contact-block">
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val"><a href="https://wa.me/79068288969">+7 906 828-89-69</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Telegram</div>
+          <div class="contact-val"><a href="https://t.me/BullBearCryp">@BullBearCryp</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Город</div>
+          <div class="contact-val">Курган</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Режим работы</div>
+          <div class="contact-val">Ежедневно, 10:00 — 21:00<br />По предварительной записи</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Ответ на запись</div>
+          <div class="contact-val">В течение 30 минут</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="cta-heading">Напишите —<br />и мы договоримся</div>
+      <p class="cta-sub">Просто напишите в удобный мессенджер. Никаких лишних вопросов — только имя, желаемое время и программа. Всё остальное — при встрече.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/79068288969?text=Здравствуйте,%20хочу%20записаться%20на%20массаж" target="_blank" class="btn-wa" style="justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Написать в WhatsApp
+        </a>
+        <a href="https://t.me/BullBearCryp" target="_blank" class="btn-tg" style="justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Написать в Telegram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LUMINA</div>
+  <div class="footer-copy">© 2025 · Курган · Частный массаж для женщин</div>
+  <div class="footer-note">Конфиденциальность клиентов соблюдается строго</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
